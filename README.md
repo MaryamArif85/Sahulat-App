@@ -14,13 +14,22 @@
 - **Interactive HITL Confirmation Cards:** Every booking or cancellation renders a `Confirm Booking & Pay` / `Cancel` widget with payment method choice (`Sahulat Wallet`, `Raast`, `JazzCash`, `Easypaisa`, `Cash on Service`).
 - **Restart-Safe Persistence:** Bookings, payments, cancellations, and cumulative session spend (`session_spend`) persist in SQLite across server restarts.
 - **Live System Inspector:** Collapsible sidebar showing session memory, spend cap progress, persisted SQLite booking history, agent handoffs, tool calls, latency, tokens, and LangSmith links.
+  
+  ## App Screenshots
+
+### HITL Booking Confirmation
+![HITL booking confirmation card](images/hitl_booking_confirmation.png)
+
+| Roman Urdu + Live System Inspector | AC Repair Booking |
+| --- | --- |
+| ![Roman Urdu chat with inspector](images/roman_urdu_inspector.png) | ![AC repair booking confirmation](images/ac_repair_confirmation.png) |
 
 ## 4. Technology Stack
 - **Orchestration & Tracing:** LangGraph, LangChain Core, LangSmith (`Sahulat-App`)
 - **LLM Providers:** Groq (`openai/gpt-oss-120b` via `langchain-groq`) & Google Gemini (`gemini-3.6-flash` with `gemini-2.5-flash` fallback via `langchain-google-genai`)
 - **Backend & Storage:** FastAPI, Uvicorn, Pydantic, SQLite3, Pandas
 - **Frontend:** Mobile-first Tailwind CSS + Vanilla JS (`static/index.html`)
-- **Testing & Presentation:** Pytest, FastAPI `TestClient`, `eval_suite.py`, `python-pptx`
+- **Testing:** Pytest, FastAPI `TestClient`, `eval_suite.py`
 
 ## 5. Architecture
 ```mermaid
@@ -105,7 +114,6 @@ Open `http://127.0.0.1:8000` in your browser.
 ```powershell
 pytest -v
 python eval_suite.py
-python scripts\build_slides.py
 ```
 
 ## 14. Observed Verification & Evaluation Results
@@ -128,7 +136,7 @@ python scripts\build_slides.py
 - [docs/test_cases.md](docs/test_cases.md) — Documented test table
 - [docs/sample_logs.md](docs/sample_logs.md) — PII-redacted execution logs
 - [docs/demo_script.md](docs/demo_script.md) — 3-minute live demo script
-<!-- - [Sahulat_Presentation.pptx](Sahulat_Presentation.pptx) — 8-slide PowerPoint deck (generated via `scripts/build_slides.py`) -->
+- [docs/sahulat_presentation.pptx](docs/sahulat_presentation.pptx) - 8-slide PowerPoint deck
 
 ## 17. AI Coding Assistant Declaration (FemHack 2026)
 - **LLM Services Used at Runtime:** Groq (`openai/gpt-oss-120b`) and Google Gemini (`gemini-3.6-flash` / `gemini-2.5-flash`) via LangGraph & LangSmith.
